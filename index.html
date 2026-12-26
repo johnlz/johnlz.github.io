@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Portfólio de João Luiz Do Nascimento Junior, desenvolvedor full stack. Aplicações web, APIs, automação, IA generativa e sistemas para jogos.">
+  <title>João Luiz — Desenvolvimento full stack</title>
+  <link rel="icon" href="./marca.png" type="image/png">
+  <script>
+    try {
+      const theme = localStorage.getItem('joaol-portfolio-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./estilos.css">
+  <script src="./cena.js" defer></script>
+  <script src="./mapa.js" defer></script>
+  <script src="./movimento.js" defer></script>
+  <script src="./fluxo.js" defer></script>
+  <script src="./barra.js" defer></script>
+  <script src="./spotify.js" defer></script>
+  <script src="./terminal.js" defer></script>
+</head>
+<body id="topo">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="frame bar">
+      <a class="brand" href="#topo" aria-label="João Luiz, início">
+        <img src="./marca.png" width="31" height="31" alt="">
+        <span>João Luiz</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#atuacao">Atuação</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Tema escuro" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label" aria-hidden="true">Claro</span>
+      </button>
+    </div>
+    <div class="read-progress" aria-hidden="true" hidden></div>
+  </header>
+
+  <canvas id="fluxo" aria-hidden="true"></canvas>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero frame" aria-labelledby="titulo">
+      <div class="title-card">
+        <div class="hero-copy">
+          <p class="eyebrow hero-role">Desenvolvimento full stack</p>
+          <h1 id="titulo" aria-label="João Luiz"><span class="title-line"><span>João</span></span> <span class="title-line"><span>Luiz<span class="title-dot">.</span></span></span></h1>
+          <a class="primary" href="#atuacao" data-magnet><span class="primary-face">Explorar atuação <i class="arrow down" aria-hidden="true"></i></span></a>
+        </div>
+
+        <figure class="instrument">
+          <div class="field" role="group" aria-label="Escultura 3D">
+            <div class="orbital orbit-one" aria-hidden="true"></div>
+            <div class="orbital orbit-two" aria-hidden="true"></div>
+            <img class="field-fallback" src="./trama.webp" alt="" width="840" height="760" fetchpriority="high">
+            <canvas class="field-canvas" aria-hidden="true" hidden></canvas>
+          </div>
+          <figcaption class="instrument-bar">
+            <span class="instrument-title">Abertura</span>
+            <div class="field-controls" role="group" aria-label="Controles da escultura" hidden>
+              <div class="shape-controls" role="group" aria-label="Forma">
+                <button type="button" data-shape="0" aria-pressed="true">Abertura</button>
+                <button type="button" data-shape="1" aria-pressed="false">Hélice</button>
+                <button type="button" data-shape="2" aria-pressed="false">Onda</button>
+              </div>
+              <div class="scene-actions">
+                <button class="form-toggle" type="button" aria-pressed="false">Expandir</button>
+                <button class="impact" type="button">Pulso</button>
+                <button class="replay" type="button">Rever entrada</button>
+              </div>
+            </div>
+            <p class="sr-only" id="scene-guide">Com a escultura em foco, use as setas para girar, mais e menos para alterar o zoom e espaço para emitir um pulso.</p>
+            <p class="sr-only" id="scene-guide-static">Com a escultura em foco, use as setas para girar e mais e menos para alterar o zoom.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-intro">
+        <p>Sou João Luiz Do Nascimento Junior. Desenvolvo aplicações web, APIs e automações. Também trabalho com sistemas para jogos.</p>
+        <div class="now-playing">
+          <button class="record" type="button" aria-label="Pausar animação do disco" title="Pausar animação do disco">
+            <span class="vinyl" aria-hidden="true"></span>
+            <img class="cover" hidden width="44" height="44" alt="" referrerpolicy="no-referrer">
+          </button>
+          <a class="listening" hidden target="_blank" rel="noopener noreferrer">
+            <span><small>Ouvindo agora · Spotify <span aria-hidden="true">↗</span></small><strong dir="auto"></strong><span class="artists" dir="auto"></span>
+              <span class="timing" hidden><span class="elapsed"></span><span class="timeline" aria-hidden="true"><i></i></span><span class="duration"></span></span>
+            </span>
+          </a>
+        </div>
+        <a class="text-link" href="https://github.com/johnlz">GitHub <i class="arrow" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <section class="practice frame" id="atuacao" aria-labelledby="atuacao-titulo">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Áreas de atuação</p>
+        <h2 id="atuacao-titulo">O que eu desenvolvo</h2>
+      </div>
+      <div class="practice-layout">
+        <div class="practice-list">
+          <article class="practice-row web" data-reveal data-reactive>
+            <div class="card-art art-web" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Aplicações web</h3>
+            <div class="practice-info">
+              <p>Interfaces em <code>React</code>, lógica no servidor e persistência de dados.</p>
+              <button class="map-select" type="button" data-map="0" aria-controls="mapa" aria-pressed="true" aria-label="Ver no mapa: Aplicações web" hidden>Ver no mapa <i class="arrow" aria-hidden="true"></i></button>
+            </div>
+          </article>
+          <article class="practice-row api" data-reveal data-reactive>
+            <div class="card-art art-api" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>APIs e integrações</h3>
+            <div class="practice-info">
+              <p>APIs em <code>Node.js</code> para conectar serviços, com <code>SQL</code> para dados relacionais.</p>
+              <button class="map-select" type="button" data-map="1" aria-controls="mapa" aria-pressed="false" aria-label="Ver no mapa: APIs e integrações" hidden>Ver no mapa <i class="arrow" aria-hidden="true"></i></button>
+            </div>
+          </article>
+          <article class="practice-row automation" data-reveal data-reactive>
+            <div class="card-art art-automation" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Automação e IA</h3>
+            <div class="practice-info">
+              <p>Scripts para reduzir tarefas repetitivas e IA generativa integrada a fluxos de trabalho.</p>
+              <button class="map-select" type="button" data-map="2" aria-controls="mapa" aria-pressed="false" aria-label="Ver no mapa: Automação e IA" hidden>Ver no mapa <i class="arrow" aria-hidden="true"></i></button>
+            </div>
+          </article>
+          <article class="practice-row games" data-reveal data-reactive>
+            <div class="card-art art-games" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Sistemas para jogos</h3>
+            <div class="practice-info">
+              <p>Experiência com desenvolvimento de sistemas para jogos e programação em <code>Lua</code>.</p>
+              <button class="map-select" type="button" data-map="3" aria-controls="mapa" aria-pressed="false" aria-label="Ver no mapa: Sistemas para jogos" hidden>Ver no mapa <i class="arrow" aria-hidden="true"></i></button>
+            </div>
+          </article>
+        </div>
+
+        <figure class="map" id="mapa" hidden>
+          <div class="map-field" role="group" aria-label="Câmera do mapa 3D" aria-describedby="map-guide">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="map-caption">
+            <span>Mapa 3D</span>
+            <strong aria-live="polite">Aplicações web</strong>
+            <span class="sr-only" id="map-guide">Use as setas para girar a câmera ou Home para voltar à posição inicial.</span>
+          </figcaption>
+          <div class="map-options" role="group" aria-label="Área visualizada">
+            <button type="button" data-map="0" aria-pressed="true">Web</button>
+            <button type="button" data-map="1" aria-pressed="false">APIs</button>
+            <button type="button" data-map="2" aria-pressed="false">Automação</button>
+            <button type="button" data-map="3" aria-pressed="false">Jogos</button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="stack frame" id="tecnologias" aria-labelledby="tecnologias-titulo">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Tecnologias</p>
+        <h2 id="tecnologias-titulo">Minhas ferramentas</h2>
+      </div>
+      <div class="terminal" data-reveal aria-labelledby="terminal-titulo">
+        <div class="terminal-bar">
+          <div class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p id="terminal-titulo">Terminal do portfólio</p>
+        </div>
+        <div class="terminal-body">
+          <p class="terminal-command"><span class="terminal-host" aria-hidden="true">joaoluiz@portfolio:~$</span> <code id="terminal-comando">stack</code></p>
+          <div class="terminal-output" aria-live="polite" aria-atomic="true">
+            <ul class="terminal-stack">
+              <li><span>linguagens</span> <code>JavaScript · TypeScript · Lua</code></li>
+              <li><span>frontend</span> <code>React</code></li>
+              <li><span>backend</span> <code>Node.js</code></li>
+              <li><span>dados</span> <code>SQL</code></li>
+              <li><span>apoio</span> <code>IA generativa</code></li>
+            </ul>
+          </div>
+          <div class="terminal-interaction" hidden>
+            <form class="terminal-form">
+              <label for="terminal-entrada"><span aria-hidden="true">$</span><span class="sr-only">Comando do portfólio</span></label>
+              <input id="terminal-entrada" type="text" placeholder="Digite ajuda" aria-describedby="terminal-dica" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="48">
+              <button type="submit">Executar</button>
+            </form>
+            <div class="terminal-shortcuts" role="group" aria-label="Atalhos do terminal">
+              <button type="button" data-command="stack">stack</button>
+              <button type="button" data-command="areas">areas</button>
+              <button type="button" data-command="whoami">whoami</button>
+              <button type="button" data-command="ajuda">ajuda</button>
+              <button type="button" data-command="matrix">matrix</button>
+            </div>
+            <p class="terminal-tip">Tab completa comandos · ↑ ↓ histórico</p>
+            <p class="sr-only" id="terminal-dica">Terminal simulado. Use Tab para acessar os atalhos ou as setas para navegar no histórico.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact frame" id="contato" aria-labelledby="contato-titulo">
+      <div class="contact-panel" data-reactive>
+        <div data-reveal>
+          <p class="eyebrow">Contato</p>
+          <h2 id="contato-titulo">Vamos<br> conversar?</h2>
+        </div>
+        <div class="contact-links" data-reveal>
+          <a href="https://www.linkedin.com/in/joaoljunior/">LinkedIn <i class="arrow" aria-hidden="true"></i></a>
+          <a href="https://github.com/johnlz">GitHub <i class="arrow" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer frame">
+    <p>João Luiz Do Nascimento Junior</p>
+    <a href="#topo">Voltar ao topo <i class="arrow up" aria-hidden="true"></i></a>
+  </footer>
+</body>
+</html>

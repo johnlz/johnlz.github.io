@@ -1,0 +1,19 @@
+# Variáveis locais e segredos do Cloudflare Workers
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.local
+
+# Credenciais e chaves privadas
+credentials*.json
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Arquivos temporários de revisão
+.teste-edge-*/
+.revisao-*.png
