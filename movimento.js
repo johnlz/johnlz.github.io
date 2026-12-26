@@ -71,7 +71,7 @@
     }
     if (y >= page - 2) {
       const hashIndex = links.findIndex(link => link.hash === location.hash);
-      current = hashIndex === 1 && sections[1].getBoundingClientRect().top >= header.offsetHeight - 2
+      current = hashIndex >= 0 && sections[hashIndex].getBoundingClientRect().top >= header.offsetHeight - 2
         ? hashIndex : links.length - 1;
     }
     for (const [index, link] of links.entries()) {

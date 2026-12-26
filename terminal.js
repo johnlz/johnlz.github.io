@@ -11,11 +11,12 @@
   let draft = '';
   let particles = true;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const help = 'stack · areas · whoami · contato · limpar\ntheme light · theme dark · particles · matrix · reset';
+  const help = 'stack · areas · projetos · whoami · contato · limpar\ntheme light · theme dark · particles · matrix · reset';
   const notify = (name, detail) => document.dispatchEvent(new CustomEvent('portfolio:' + name, {detail}));
   const commands = new Map([
     ['whoami', 'João Luiz Do Nascimento Junior\nDesenvolvedor full stack'],
     ['areas', 'web         Aplicações full stack\napis        APIs e integrações\nautomacao   Scripts e IA generativa\njogos       Sistemas para jogos'],
+    ['projetos', 'Westeros RP · RPG de Game of Thrones para Roblox\nhttps://westerosrp.com/\nhttps://discord.gg/westerosrp'],
     ['contato', 'github.com/johnlz\nlinkedin.com/in/joaoljunior/'],
     ['ajuda', help], ['help', help],
     ['limpar', 'Saída limpa. Digite ajuda para ver os comandos.']

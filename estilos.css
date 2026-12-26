@@ -290,6 +290,62 @@ h1 {
 .art-games i:nth-child(3) { translate: .48rem .35rem; }
 
 .stack { padding-top: .65rem; display: grid; grid-template-columns: 1.13fr .87fr; gap: 1.3rem 2.1rem; align-items: center; }
+.projects { padding-bottom: clamp(2rem, 5svh, 4rem); }
+.projects h2 { margin-bottom: 1rem; }
+.westeros {
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center;
+  border-block: 1px solid var(--line); overflow: hidden;
+  background: radial-gradient(ellipse at 84% 68%, #596adc, transparent 54%);
+}
+.project-copy { padding: clamp(2rem, 5vw, 4.5rem) 0; }
+.project-copy h3 {
+  font: 500 clamp(2.6rem, 6vw, 5.6rem)/1 Georgia, serif;
+  letter-spacing: -.06em;
+}
+.project-copy p { max-width: 42ch; margin-top: 1rem; color: var(--muted); }
+.project-links { display: flex; gap: 1.5rem; margin-top: 1rem; }
+.project-links a { color: var(--accent); }
+.fortress { position: relative; align-self: stretch; overflow: hidden; }
+.sun {
+  position: absolute; width: 40%; aspect-ratio: 1; top: 13%; left: 33%; border-radius: 50%;
+  background: linear-gradient(#fff0cd, #ff9161);
+  box-shadow: 0 0 4rem #ff986a70;
+}
+.ridge, .citadel { position: absolute; inset: 0; }
+.ridge {
+  background: linear-gradient(#7284ed, #192677);
+  clip-path: polygon(0 92%, 13% 59%, 22% 65%, 37% 43%, 56% 72%, 77% 39%, 83% 44%, 100% 22%, 100% 100%, 0 100%);
+}
+.citadel { display: flex; align-items: end; justify-content: center; }
+.citadel::before {
+  content: ""; position: absolute; inset: 0; background: #10194e;
+  clip-path: polygon(0 100%, 19% 83%, 30% 80%, 46% 65%, 69% 76%, 84% 88%, 100% 97%, 100% 100%);
+}
+.citadel i {
+  position: relative; width: 9%; height: 44%; background: #10194e;
+  clip-path: polygon(0 22%, 50% 0, 100% 22%, 87% 22%, 87% 100%, 13% 100%, 13% 22%);
+}
+.citadel i:nth-child(2) { height: 59%; width: 12%; }
+.citadel i:nth-child(3) { height: 76%; }
+.citadel i:nth-child(4) { height: 48%; width: 13%; }
+.citadel i:last-child { height: 36%; }
+.citadel i::after {
+  content: ""; position: absolute; top: 31%; left: 46%; width: 8%; height: 8%;
+  background: #ffba85; box-shadow: 0 1.4rem #ffba85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sun, .ridge, .citadel { transition: translate 600ms var(--ease); }
+  .sun { translate: var(--gx,0px) var(--gy,0px); }
+  .ridge { translate: calc(var(--gx,0px) * -.5) 0; }
+  .citadel { translate: calc(var(--gx,0px) * -1) 0; }
+}
+@media (max-width: 37rem) {
+  nav { gap: .25rem; }
+  nav a { font-size: .8rem; }
+  .westeros { grid-template-columns: 1fr; }
+  .project-copy { padding-block: 1.5rem .5rem; }
+  .fortress { height: clamp(12rem, 58vw, 18rem); }
+}
 .contact { padding-top: .25rem; }
 .contact-panel {
   position: relative; isolation: isolate; overflow: hidden; padding: clamp(1.25rem, 5vw, 4.6rem);
